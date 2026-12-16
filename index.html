@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helga | Data Analytics & Power BI Portfolio</title>
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-border: #CCFBF1;
+      --slate: #475569;
+      --border: #E2E8F0;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 40px 20px 72px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Hero / Header */
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      margin-bottom: 32px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-canvas);
+      color: var(--slate);
+      border: 1px solid var(--border);
+    }
+
+    /* Section Heading */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-header span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Project Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #F1F5F9;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-placeholder {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .project-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .metrics-strip {
+      display: flex;
+      gap: 16px;
+      padding: 10px 12px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .metrics-strip strong {
+      color: var(--text-primary);
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-actions .btn {
+      padding: 8px 13px;
+      font-size: 0.83rem;
+    }
+
+    /* Placeholder Card for Future Projects */
+    .project-card.upcoming {
+      border-style: dashed;
+      background-color: #FFFFFF;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 24px;
+      }
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Portfolio Header -->
+    <header>
+      <div class="hero-copy">
+        <div class="eyebrow">Data Analytics &amp; Business Intelligence Portfolio</div>
+        <h1>Helga — Data Analytics Projects</h1>
+        <p>End-to-end data cleaning, modeling, and interactive Power BI reporting focused on clear storytelling and actionable business insights.</p>
+      </div>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/helga-data">GitHub Profile</a>
+        <a class="btn btn-secondary" href="https://helga-data.github.io/">Portfolio Home</a>
+      </div>
+    </header>
+
+    <!-- Projects Section -->
+    <div class="section-header">
+      <h2>Featured Projects</h2>
+      <span>Interactive reports &amp; downloadable source files</span>
+    </div>
+
+    <div class="project-grid">
+
+      <!-- Project 1: HR Employee Survey Analysis -->
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="https://helga-data.github.io/hr-employee-survey-powerbi/page1-executive-overview.png" alt="HR Employee Survey Analysis Dashboard Preview" />
+        </div>
+        <div class="project-body">
+          <div class="tag-row">
+            <span class="tag">Power BI</span>
+            <span class="tag">Excel</span>
+            <span class="tag">DAX</span>
+            <span class="tag">HR Analytics</span>
+          </div>
+          <h3>HR Employee Survey Analysis</h3>
+          <p>3-page interactive Power BI report analyzing 14,182 valid employee survey responses across 21 departments and 5 role categories to uncover satisfaction drivers and seniority gaps.</p>
+          <div class="metrics-strip">
+            <div><strong>14,182</strong>Valid Responses</div>
+            <div><strong>77.3%</strong>Overall Agree</div>
+            <div><strong>3.07 / 4.0</strong>Avg Score</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://helga-data.github.io/hr-employee-survey-powerbi/">Live Project</a>
+            <a class="btn btn-secondary" href="https://github.com/helga-data/hr-employee-survey-powerbi">GitHub Repo</a>
+            <a class="btn btn-ghost" href="https://github.com/helga-data/hr-employee-survey-powerbi/raw/main/hr-employee-survey.pbix" download>Download .pbix</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Future Project Template Card (Duplicate this block to add new projects) -->
+      <article class="project-card upcoming">
+        <div class="project-thumb">
+          <div class="thumb-placeholder">Next Case Study — Coming Soon</div>
+        </div>
+        <div class="project-body">
+          <div class="tag-row">
+            <span class="tag">Power BI</span>
+            <span class="tag">SQL / Excel</span>
+          </div>
+          <h3>Upcoming Analytics Project</h3>
+          <p>Template card ready for your next dashboard. Duplicate this block in <code>index.html</code> and update the thumbnail, live GitHub Pages URL, and <code>.pbix</code> download link.</p>
+          <div class="card-actions">
+            <a class="btn btn-ghost" href="https://github.com/helga-data">View GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <footer>
+      <p>Hosted on GitHub Pages &middot; <a href="https://helga-data.github.io/">helga-data.github.io</a></p>
+    </footer>
+
+  </div>
+</body>
+</html>
